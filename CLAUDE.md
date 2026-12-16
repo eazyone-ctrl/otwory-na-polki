@@ -10,7 +10,7 @@ i w aplikacji na Androida (powłoka WebView w Javie). Zostajemy przy WebView, be
 - Dopiero na hasło użytkownika „wysyłaj”: zmiany do `index.html`, podbić **razem**
   `versionCode` i `versionName` w `app/build.gradle.kts` oraz numer w stopce (`<span id="ver">`),
   commit, push na `main`. GitHub Actions buduje APK i publikuje go w Releases → „najnowsza”.
-- Ostatnio wydana wersja: 9.0 (versionCode 73). Następne wydanie: 9.1 (versionCode 74).
+- Ostatnio wydana wersja: 9.1 (versionCode 74). Następne wydanie: 9.2 (versionCode 75).
 - Przed każdą większą zmianą krótko opisać plan i poczekać na zgodę.
 - Język interfejsu i rozmowy: polski. Użytkownik buduje szafki zawsze z płyty 18 mm.
 
