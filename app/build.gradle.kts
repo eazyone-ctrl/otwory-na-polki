@@ -10,8 +10,8 @@ android {
         applicationId = "pl.otwory.polki"
         minSdk = 24
         targetSdk = 34
-        versionCode = 74
-        versionName = "9.1"
+        versionCode = 75
+        versionName = "10.0"
     }
 
     signingConfigs {

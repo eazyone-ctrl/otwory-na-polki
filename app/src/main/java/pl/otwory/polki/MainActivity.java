@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
+import android.view.HapticFeedbackConstants;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -48,12 +49,27 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // najpierw strona: zamyka tryb wiercenia, historię, menu itp.
+        web.evaluateJavascript("(window.polkBack&&window.polkBack())?1:0", v -> {
+            if ("1".equals(v)) return;
+            if (web.canGoBack()) web.goBack();
+            else super.onBackPressed();
+        });
     }
 
-    /** Most dla strony: zapisuje PDF i otwiera systemowe okno Udostępnij. */
+    /** Most dla strony: PDF do udostępnienia, ekran bez wygaszania i wibracja w trybie wiercenia. */
     private class ShareBridge {
+        @JavascriptInterface
+        public void keepScreenOn(boolean on) {
+            runOnUiThread(() -> web.setKeepScreenOn(on));
+        }
+
+        @JavascriptInterface
+        public void vibrate(int ms) {
+            runOnUiThread(() -> web.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY,
+                    HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING));
+        }
+
         @JavascriptInterface
         public void sharePdf(String base64, String name) {
             try {
