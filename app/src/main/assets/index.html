@@ -279,6 +279,17 @@ details.sub[open]>.sub-h::after{transform:rotate(-135deg) translate(-2px,-1px)}
 html[data-style="tech"] details.sub{border-radius:2px;background:transparent;border:1px dashed var(--tech-dash)}
 html[data-style="tech"] .sub-t{text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
 html[data-style="tech"] .toast{border-radius:4px}
+/* stół RC System */
+.rcbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rcbox{background:var(--surface-2);border-radius:16px;padding:10px 12px;min-width:0}
+.rcbox b{display:block;font:700 clamp(1.3rem,6vw,1.9rem)/1.05 var(--f-disp);color:var(--hole);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rcbox small{display:block;font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px}
+.rcok{background:var(--accent-soft);color:var(--accent-text);border-radius:14px;padding:10px 14px;font-size:.88rem;font-weight:600}
+.rcsteps{margin:0;padding-left:22px;font-size:.92rem;display:grid;gap:5px}
+.rcsteps b{font-variant-numeric:tabular-nums}
+@media (max-width:380px){.rcbig{grid-template-columns:1fr 1fr}}
+html[data-style="tech"] .rcbox{border-radius:2px;border:1px dashed var(--tech-dash);background:var(--tech-field)}
+html[data-style="tech"] .rcok{border-radius:4px}
 </style>
 </head>
 <body>
@@ -380,6 +391,28 @@ html[data-style="tech"] .toast{border-radius:4px}
     </div>
   </section>
 
+  <details class="card drawcard" id="rcDet">
+    <summary class="sec-h">
+      <span class="sec-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M14 6v15"/><rect x="11" y="11" width="6" height="5" rx="1"/><circle cx="7" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+      <span class="sec-t">Stół RC System</span>
+      <span class="sumhint" id="rcHint">Pokaż</span>
+    </summary>
+    <div class="body">
+      <details class="sub">
+        <summary class="sub-h"><span class="sub-t">Ustawienia stołu</span><span class="sub-val" id="rcSum"></span></summary>
+        <div class="sub-body">
+          <div class="grid2">
+            <label class="field"><span class="f-lab">Skala do</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcMax" value="680"><span class="f-unit">mm</span></span></label>
+            <label class="field"><span class="f-lab">Dokładność skali</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcRes" value="0,5"><span class="f-unit">mm</span></span></label>
+            <label class="field"><span class="f-lab">Korekta skali</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcKor" value="0"><span class="f-unit">mm</span></span></label>
+          </div>
+          <p class="dims" style="font-weight:500">Korekta: wywierć próbny otwór z krawędzią opartą o pin 1 i zmierz odległość od krawędzi do środka otworu. Korekta = zmierzona odległość − odczyt na skali.</p>
+        </div>
+      </details>
+      <div id="rcOut" class="body" style="padding:0"></div>
+    </div>
+  </details>
+
   <details class="card drawcard" id="drawDet" open>
     <summary class="sec-h">
       <span class="sec-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M6 12h12"/><circle cx="8.5" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="9" r="1" fill="currentColor" stroke="none"/></svg></span>
@@ -399,7 +432,7 @@ html[data-style="tech"] .toast{border-radius:4px}
   </button>
 </form>
 
-<footer class="foot"><span class="foot-line" aria-hidden="true"></span><span>© <span id="year">2026</span> Pracownia Stolarska Maciej Łagun</span><span class="foot-ver">wersja <span id="ver">8.9</span></span></footer>
+<footer class="foot"><span class="foot-line" aria-hidden="true"></span><span>© <span id="year">2026</span> Pracownia Stolarska Maciej Łagun</span><span class="foot-ver">wersja <span id="ver">9.0</span></span></footer>
 
 <section class="sumbar" aria-label="Szybki pasek">
   <div class="stats" id="bar">
@@ -447,8 +480,8 @@ html[data-style="tech"] .toast{border-radius:4px}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const DEF={H:720,t:18,c:0,n:2,ts:18,p:2.5,k:1,dia:5,full:false,round:true,kon:"between",mode:"equal"};
-const numIds=["H","t","c","n","ts","p","dia"];
+const DEF={H:720,t:18,c:0,n:2,ts:18,p:2.5,k:1,dia:5,full:false,round:true,kon:"between",mode:"equal",rcMax:680,rcRes:0.5,rcKor:0};
+const numIds=["H","t","c","n","ts","p","dia","rcMax","rcRes","rcKor"];
 let state={...DEF};
 try{const s=JSON.parse(localStorage.getItem("otwory-polki-v5")||"null");if(s)state={...DEF,...s};}catch(e){}
 
@@ -593,6 +626,72 @@ function shelfCard(i,main,mainLab,holes,sub){
   </article>`;
 }
 
+// ---- stół RC System: jedno ustawienie pozycjonera, pin 2 indeksuje kolejne półki ----
+const RC_P=32;
+const f1=x=>{const v=Math.round(x*10)/10;return (Number.isInteger(v)?String(v):v.toFixed(1)).replace(".",",").replace("-","−");};
+function rcRun(s,B,T,a){
+  const n=s.n,g=s.ts,d=s.dia,res=s.rcRes>0?s.rcRes:0.5,max=s.rcMax;
+  const ideal=(T-B-n*g)/(n+1);let best=null;
+  const steps=Math.floor(max/res+1e-9);
+  for(let i=0;i<=steps;i++){
+    const R=Math.round(i*res*1000)/1000, S=R+RC_P+d/2;
+    const hs=[];for(let j=0;j<n;j++)hs.push(R+RC_P+j*S);
+    const all=s.k?hs.flatMap(h=>[h-RC_P,h,h+RC_P]):hs;
+    if(all.some(x=>x-d/2<B||x+d/2>T))continue;
+    const u=hs.map(h=>h+a), gaps=[u[0]-B];
+    for(let j=1;j<n;j++)gaps.push(u[j]-u[j-1]-g);
+    gaps.push(T-u[n-1]-g);
+    if(gaps.some(x=>x<=0))continue;
+    const range=Math.max(...gaps)-Math.min(...gaps), sym=Math.abs(gaps[0]-gaps[n]), sq=gaps.reduce((t,x)=>t+(x-ideal)*(x-ideal),0);
+    const c={R,S,hs,gaps,range,sym,sq};
+    if(!best||c.range<best.range-1e-9||(Math.abs(c.range-best.range)<1e-9&&(c.sym<best.sym-1e-9||(Math.abs(c.sym-best.sym)<1e-9&&c.sq<best.sq))))best=c;
+  }
+  return {ideal,best};
+}
+function rcCalc(s,R0){
+  const H=s.H;
+  const bot=rcRun(s,R0.inB,R0.inT,s.p);bot.top=false;
+  const top=rcRun(s,H-R0.inT,H-R0.inB,-s.p-s.ts);top.top=true;
+  if(!top.best)return bot; if(!bot.best)return top;
+  return top.best.range<bot.best.range-0.05?top:bot;
+}
+function rcRender(R0){
+  const s=state,o=$("rcOut");
+  $("rcSum").textContent="skala 0–"+f1(s.rcMax)+" · co "+f1(s.rcRes)+(s.rcKor?" · korekta "+f1(s.rcKor):"");
+  if(!(R0.inner>0)||!R0.shelves.length){o.innerHTML='<p class="empty">Brak półek do wyznaczenia.</p>';return;}
+  if(!(s.rcMax>0)){o.innerHTML='<div class="warn">Podaj zakres skali w ustawieniach stołu.</div>';return;}
+  const r=rcCalc(s,R0),b=r.best,n=s.n;
+  if(!b){o.innerHTML='<div class="warn">Tego nie da się wywiercić przy skali 0–'+f1(s.rcMax)+' mm. Potrzebny krok między półkami to około '+f1(r.ideal+s.ts)+' mm, a skala pozwala najwyżej na '+f1(s.rcMax+RC_P+s.dia/2)+' mm.</div>';return;}
+  const edge=r.top?"górna":"dolna", edgeG=r.top?"górnej":"dolnej", read=b.R-s.rcKor;
+  const atLim=b.R>=s.rcMax-1e-9&&b.range>1.5;
+  let h='<div class="rcbig"><div class="rcbox"><span class="s-lab">Pozycjoner</span><b>'+f1(read)+'</b><small>mm na skali</small></div>'
+    +'<div class="rcbox"><span class="s-lab">Krok</span><b>'+f1(b.S)+'</b><small>mm między półkami</small></div>'
+    +'<div class="rcbox"><span class="s-lab">Krawędź</span><b>'+edge+'</b><small>oparta o pin</small></div></div>';
+  if(atLim)h+='<div class="warn">Potrzebny krok to około '+f1(r.ideal+s.ts)+' mm – więcej, niż pozwala skala. Poniżej najlepsze, co da się ustawić.</div>';
+  if(b.range<0.05)h+='<div class="rcok">Wszystkie prześwity równe: '+f1(b.gaps[0])+' mm.</div>';
+  else if(b.range<=1.5)h+='<div class="rcok">Prześwity różnią się najwyżej o '+f1(b.range)+' mm – to zaokrąglenie skali.</div>';
+  else h+='<div class="warn">Prześwity różnią się o '+f1(b.range)+' mm. Środkowe są równe, różnią się skrajne – jednym ustawieniem pozycjonera mniej się nie da.</div>';
+  if(r.top)h+='<div class="warn">Wierć od górnej krawędzi boku – od dołu prześwity wyszłyby mniej równe.</div>';
+  const first=r.top?n:1;
+  h+='<ol class="rcsteps"><li>Ustaw pozycjoner na <b>'+f1(read)+' mm</b> i nie ruszaj go do końca.</li>';
+  h+=s.k?'<li><b>Półka '+first+':</b> '+edge+' krawędź boku kolejno o pin w otworze 1, 2 i 3 pozycjonera.</li>':'<li><b>Półka '+first+':</b> '+edge+' krawędź boku o pin w <b>środkowym</b> otworze pozycjonera.</li>';
+  if(n>1)h+=s.k?'<li><b>Kolejne półki:</b> pin w środkowym otworze pozycjonera, wpinany kolejno w 1., 2. i 3. otwór poprzedniej półki.</li>':'<li><b>Kolejne półki:</b> pin zostaje w środkowym otworze pozycjonera, wpinany w otwór poprzedniej półki.</li>';
+  h+='<li>Drugi bok tak samo, też od '+edgeG+' krawędzi.</li></ol>';
+  h+='<p class="dims">Wymiary od '+edgeG+' krawędzi, w kolejności wiercenia</p><div class="shelves">';
+  const exact=i=>R0.inB+i*((R0.inner-n*s.ts)/(n+1))+(i-1)*s.ts-s.p;
+  b.hs.forEach((x,j)=>{
+    const nr=r.top?n-j:j+1, holes=s.k?[x-RC_P,x,x+RC_P]:[x];
+    const chips=holes.map(y=>'<span class="chip'+(y===x?' main':'')+'">'+f1(y)+'</span>').join("");
+    const fromB=r.top?s.H-x:x, dv=fromB-exact(nr);
+    h+=shelfCard(nr,f1(x),s.k?"Otwory: pin 1 · 2 · 3":"Otwór",chips,"Spód półki od dołu: "+f1(fromB+s.p)+" mm"+(Math.abs(dv)>=0.05?" ("+(dv>0?"+":"")+f1(dv)+" wobec wymiarów wyżej)":""));
+  });
+  h+='</div>';
+  const gu=r.top?b.gaps.slice().reverse():b.gaps;
+  h+='<p class="dims">Prześwity od dołu: <b>'+gu.map(f1).join(" · ")+'</b> mm</p>';
+  if(n>1)h+='<p class="dims" style="font-weight:500">Pozycjoner przestawiony o '+f1(s.rcRes)+' mm przesuwa otwory ostatniej półki o '+f1((n-1)*s.rcRes)+' mm – luz pinu sumuje się tak samo.</p>';
+  o.innerHTML=h;
+}
+
 function render(){
   const s=state, R=compute(s);
   $("cokolWrap").hidden=s.kon!=="between";
@@ -622,6 +721,7 @@ function render(){
   }).join(""):none;
   requestAnimationFrame(fitChips);
   $("svgHost").innerHTML=R.inner>0&&R.shelves.length?svgEl(s,R,dir==="gora"):'<p class="empty">Brak półek do narysowania.</p>';
+  rcRender(R);
   try{localStorage.setItem("otwory-polki-v5",JSON.stringify(state));}catch(e){}
   if(histReady)histSchedule();
 }
@@ -847,6 +947,27 @@ function pdfPages(drawImg){
     table("WYMIARY OD DOŁU",["Półka","Oś otworu","Wszystkie otwory","Spód półki"],R.shelves.map(sh=>[sh.i,fmt(sh.hole)+" mm",allB(sh),fmt(sh.bottom)+" mm"]));
     table("WYMIARY OD GÓRY",["Półka","Oś otworu","Wszystkie otwory","Wierzch półki"],R.shelves.map(sh=>[sh.i,fmt(s.H-sh.hole)+" mm",allT(sh),fmt(s.H-sh.bottom-s.ts)+" mm"]));
   }
+  // stół RC System – tylko gdy karta jest rozwinięta
+  if($("rcDet").open&&R.inner>0&&R.shelves.length&&s.rcMax>0){
+    const rr=rcCalc(s,R),b=rr.best,n=s.n;
+    if(b){
+      need(460);h2("STÓŁ RC SYSTEM");
+      const edge=rr.top?"górna":"dolna", W3=(PW-2*M)/3;
+      need(124);box(M,y,PW-2*M,104,false);g.fillStyle=C.ink;g.fillRect(M+W3-1.5,y,3,104);g.fillRect(M+2*W3-1.5,y,3,104);
+      [["POZYCJONER",f1(b.R-s.rcKor)+" mm"],["KROK",f1(b.S)+" mm"],["KRAWĘDŹ",edge]].forEach((v,i)=>{const cx=M+W3*(i+.5);g.textAlign="center";g.fillStyle=C.muted;g.font=F(700,18,"b");g.fillText(v[0],cx,y+36);g.fillStyle=C.ink;g.font=F(700,40,"d");g.fillText(v[1],cx,y+84);g.textAlign="left";});
+      y+=134;
+      const first=rr.top?n:1, lines=["1. Ustaw pozycjoner na "+f1(b.R-s.rcKor)+" mm i nie ruszaj go do końca.",
+        s.k?"2. Półka "+first+": "+edge+" krawędź boku kolejno o pin w otworze 1, 2 i 3.":"2. Półka "+first+": "+edge+" krawędź boku o pin w środkowym otworze."];
+      if(n>1)lines.push("3. Kolejne półki: pin w środkowym otworze pozycjonera,","    wpinany kolejno w otwory poprzedniej półki.");
+      lines.push((n>1?"4":"3")+". Drugi bok tak samo, też od "+(rr.top?"górnej":"dolnej")+" krawędzi.");
+      lines.forEach(t=>{need(40);g.fillStyle=C.ink;g.font=F(600,24,"b");g.fillText(t,M,y+28);y+=38;});
+      y+=18;
+      table("RC · OD "+(rr.top?"GÓRNEJ":"DOLNEJ")+" KRAWĘDZI",["Półka","Środkowy","Wszystkie otwory","Spód od dołu"],
+        b.hs.map((x,j)=>{const nr=rr.top?n-j:j+1, hs=s.k?[x-RC_P,x,x+RC_P]:[x];return [nr,f1(x)+" mm",hs.map(f1).join(" · "),f1((rr.top?s.H-x:x)+s.p)+" mm"];}));
+      const gu=rr.top?b.gaps.slice().reverse():b.gaps;
+      need(46);g.fillStyle=C.ink;g.font=F(600,24,"b");g.fillText("Prześwity od dołu: "+gu.map(f1).join(" · ")+" mm",M,y+28);y+=50;
+    }
+  }
   footer();
   if(drawImg){
     newPage(false);
@@ -935,6 +1056,9 @@ try{$("year").textContent=Math.max(2026,new Date().getFullYear());}catch(e){}
     if(el.value===""||el.value===",")el.value=el.dataset.prev;
     delete el.dataset.prev;el.placeholder="";fromForm();render();toForm();});
 })();
+(function(){const d=$("rcDet");try{if(localStorage.getItem("otwory-rc")==="1")d.open=true;}catch(e){}
+  const sync=()=>{$("rcHint").textContent=d.open?"Ukryj":"Pokaż";};sync();
+  d.addEventListener("toggle",()=>{sync();try{localStorage.setItem("otwory-rc",d.open?"1":"0");}catch(e){}});})();
 (function(){const d=$("drawDet");try{if(localStorage.getItem("otwory-rysunek2")==="0")d.open=false;}catch(e){}
   const sync=()=>{$("drawHint").textContent=d.open?"Ukryj":"Pokaż";};sync();
   d.addEventListener("toggle",()=>{sync();try{localStorage.setItem("otwory-rysunek2",d.open?"1":"0");}catch(e){}});})();
