@@ -10,7 +10,7 @@ i w aplikacji na Androida (powłoka WebView w Javie). Zostajemy przy WebView, be
 - Dopiero na hasło użytkownika „wysyłaj”: zmiany do `index.html`, podbić **razem**
   `versionCode` i `versionName` w `app/build.gradle.kts` oraz numer w stopce (`<span id="ver">`),
   commit, push na `main`. GitHub Actions buduje APK i publikuje go w Releases → „najnowsza”.
-- Ostatnio wydana wersja: 10.0 (versionCode 75). Następne wydanie: 10.1 (versionCode 76).
+- Ostatnio wydana wersja: 10.1 (versionCode 76). Następne wydanie: 10.2 (versionCode 77).
 - Przed każdą większą zmianą krótko opisać plan i poczekać na zgodę.
 - Język interfejsu i rozmowy: polski. Użytkownik buduje szafki zawsze z płyty 18 mm.
 
@@ -22,7 +22,7 @@ i w aplikacji na Androida (powłoka WebView w Javie). Zostajemy przy WebView, be
   reszta ustawień jako przyciski z wartością („Płyta 18”, „Bez cokołu”…), które rozwijają panel.
 - Ciemna karta wyniku zaraz pod polami; lista półek od góry szafki (jak na rysunku); pasek wyniku na dole
   pojawia się, gdy karta wyniku zniknie z ekranu.
-- Stół RC: tryb „Wierć krok po kroku” na pełnym ekranie (ekran nie gaśnie, wibracja przy kroku,
+- Stół RC: tryb „Wierć krok po kroku” na pełnym ekranie, jeden ekran na półkę z trzema otworami do odhaczenia (ekran nie gaśnie, wibracja przy kroku,
   w APK przez `AndroidShare.keepScreenOn` / `AndroidShare.vibrate`). Systemowe „Wstecz” woła `window.polkBack()`.
 - Makiety: artefakt „Półkownik – propozycja nowego wyglądu” (kanwa Design).
 
