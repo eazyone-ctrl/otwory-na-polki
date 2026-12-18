@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
 <style>
-/* Layout 10: kolory z ikony aplikacji, wynik w ciemnej karcie zaraz pod polami, tryb wiercenia krok po kroku */
+/* Layout 10: kolory z ikony aplikacji, wynik w ciemnej karcie zaraz pod polami */
 :root{
   --bg:#F3F1ED; --surface:#FFFFFF; --surface-2:#ECE8E1; --ink:#1D1B18; --muted:#625C53; --line:#DDD7CD;
   --accent:#C9471F; --accent-ink:#FFFFFF; --accent-soft:#FBE3D8; --accent-text:#A93C14;
@@ -338,13 +338,22 @@ html[data-style="tech"] .tabs button{text-transform:uppercase;letter-spacing:.06
 .stepper{background:var(--surface-2)}
 .stp{border-radius:12px;color:var(--ink)}
 .stp:active{background:var(--accent);color:var(--accent-ink)}
-.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opt{min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.74rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
-.opt::after{content:"";width:6px;height:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px)}
-.opt.tog::after{display:none}
-.opt[aria-expanded=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
-.opt[aria-expanded=true]::after{transform:rotate(-135deg) translate(-1px,-1px);border-color:var(--accent-text)}
-.opt.rc{border-style:dashed}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative;min-height:58px;padding:8px 30px 8px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;font:inherit;min-width:0}
+.opt small{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.opt b{font-size:.95rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+.opt::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg)}
+.opt[aria-expanded=true]{border-color:var(--chip-main);background:var(--accent-soft)}
+.opt[aria-expanded=true] small{color:var(--accent-text)}
+.opt[aria-expanded=true]::after{transform:translateY(-30%) rotate(-135deg);border-color:var(--accent-text)}
+.opt.tog::after{width:30px;height:18px;right:10px;border:0;border-radius:999px;background:var(--line);transform:translateY(-50%);transition:background .15s}
+.opt.tog::before{content:"";position:absolute;right:24px;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;transform:translateY(-50%);z-index:1;transition:right .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.opt.tog[aria-pressed=true]::after{background:var(--chip-main)}.opt.tog[aria-pressed=true]::before{right:12px}
+.opt.tog{padding-right:48px}
+.opt:active{filter:brightness(.96)}
+.pquick{display:grid;grid-template-columns:repeat(4,1fr)}
+.pdet summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);padding:6px 4px;list-style-position:inside}
+.pdet[open] summary{margin-bottom:8px}
 .panel{background:var(--surface-2);border-radius:16px;padding:12px;display:grid;gap:10px;animation:fade .2s}
 .panel .field{background:var(--surface)}
 .panel .seg{background:var(--surface)}
@@ -421,54 +430,22 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .mini-txt .ax b{font-size:1.05rem;background:var(--chip-main);color:#fff}
 .mini .go{width:auto;min-height:46px;padding:0 16px;border-radius:13px;font-size:.85rem;box-shadow:none}
 /* tryb wiercenia */
-.drill{position:fixed;inset:0;z-index:45;background:#161513;color:#F6F2EC;overflow:auto;animation:fade .2s}
-.drill-in{max-width:560px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
-.d-top{display:flex;align-items:center;gap:12px}
-.d-x{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#2A2724;color:#F6F2EC;display:grid;place-items:center;cursor:pointer}
-.d-prog{flex:1;min-width:0}
-.d-prog small{display:block;font-size:.72rem;font-weight:700;color:#CFC7BA}
-.d-dots{display:flex;gap:4px;margin-top:6px}
-.d-dots i{flex:1;height:6px;border-radius:3px;background:#3A3631}
-.d-dots i.done{background:#FF7A4D}.d-dots i.cur{background:#F6F2EC}
-.d-body{flex:1;display:flex;flex-direction:column;gap:14px;padding-top:6px}
-.d-body.center{justify-content:center}
-.d-lab{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:#FF7A4D;text-transform:uppercase}
-.d-title{font-size:1.55rem;font-weight:800;line-height:1.15;margin:0}
-.d-text{font-size:.95rem;color:#CFC7BA;line-height:1.45;margin:0}
-.d-text b{color:#F6F2EC}
-.d-huge{display:flex;align-items:baseline;gap:10px}
-.d-huge b{font:700 clamp(5rem,34vw,8rem)/.85 var(--f-disp);color:#FF7A4D;font-variant-numeric:tabular-nums}
-.d-huge span{font-size:1.1rem;font-weight:700;color:#CFC7BA}
-.d-pos{background:#2A2724;border-radius:18px;padding:14px 16px;display:grid;gap:10px}
-.d-pos small{font-size:.66rem;font-weight:700;letter-spacing:.08em;color:#CFC7BA}
-.d-bar{display:flex;justify-content:space-around;align-items:center;background:#3A3631;border-radius:12px;min-height:70px}
-.d-bar span{display:grid;justify-items:center;gap:4px;font:700 .8rem var(--f-disp);color:#8A8276}
-.d-bar span::before{content:"";width:30px;height:30px;border-radius:50%;border:3px solid #8A8276;box-sizing:border-box;background:#161513}
-.d-bar span.on{color:#FF7A4D}.d-bar span.on::before{border-color:#FF7A4D;background:#FF7A4D}
-.d-at{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.d-at small{display:block;font-size:.72rem;font-weight:700;color:#CFC7BA}
-.d-at b{font:700 clamp(4.2rem,24vw,5.6rem)/.9 var(--f-disp);font-variant-numeric:tabular-nums}
-.d-at em{font-style:normal;font-size:.85rem;font-weight:700;color:#CFC7BA;margin-left:4px}
-.d-mid{flex:none;padding:8px 12px;border-radius:999px;background:#C9471F;color:#fff;font-size:.72rem;font-weight:800}
-.d-done{width:96px;height:96px;border-radius:50%;background:#2F6B3A;display:grid;place-items:center;align-self:center}
-.d-acts{display:flex;gap:10px}
-.d-acts button{min-height:72px;border:0;border-radius:18px;font-weight:800;cursor:pointer;font-size:1rem}
-.d-back{flex:1;background:#2A2724;color:#F6F2EC}
-.d-back:disabled{opacity:.35}
-.d-next{flex:2.2;background:#C9471F;color:#fff;font-size:1.1rem!important}
-.d-next:active,.d-back:active{filter:brightness(.9)}
-.d-note{text-align:center;font-size:.7rem;color:#A59D90;margin:0}
-.d-holes{display:grid;gap:8px}
-.d-hole{display:flex;align-items:center;gap:12px;min-height:78px;border:2px solid transparent;border-radius:16px;background:#2A2724;color:#F6F2EC;padding:0 16px 0 14px;text-align:left;cursor:pointer;font:inherit;touch-action:manipulation}
-.d-hole.mid{border-color:#C9471F}
-.d-hole .ck{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid #8A8276;box-sizing:border-box;display:grid;place-items:center}
-.d-hole.on .ck{background:#2F6B3A;border-color:#2F6B3A}
-.d-hole .lb{flex:1;min-width:0;display:grid;gap:2px}
-.d-hole small{font-size:.74rem;font-weight:600;color:#CFC7BA}
-.d-hole em{font-style:normal;font-size:.66rem;font-weight:800;color:#FF9A75;letter-spacing:.04em;text-transform:uppercase}
-.d-hole b{font:700 2.7rem/1 var(--f-disp);font-variant-numeric:tabular-nums}
-.d-hole.on b,.d-hole.on .lb{opacity:.4}
+.htwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.htwo>div{background:var(--hero-2);border-radius:14px;padding:10px 12px;min-width:0}
+.htwo small{display:block;font-size:.66rem;color:var(--hero-muted);font-weight:600}
+.htwo b{font:700 clamp(2.3rem,12vw,3.2rem)/1 var(--f-disp);color:var(--hero-num);font-variant-numeric:tabular-nums}
+.htwo span{font-size:.8rem;font-weight:700;color:var(--hero-muted);margin-left:4px}
+.rcset{display:grid;gap:8px}
+.rcset-h{font-weight:800;font-size:.8rem;color:var(--ink);padding-left:4px}
+.rcset-h small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+html[data-style="tech"] .htwo>div{border-radius:4px}
+.htip{display:flex;gap:12px;align-items:center;background:rgba(255,122,77,.12);border:1px solid rgba(255,122,77,.45);border-radius:14px;padding:10px 12px;font-size:.84rem;color:var(--hero-ink,#F6F2EC)}
+.htip>div{display:grid;gap:3px;flex:1}.htip b{color:var(--hero-num)}.htip span{opacity:.85;line-height:1.35}
+.htip button{flex:none;border:0;border-radius:10px;background:var(--chip-main);color:#fff;font:inherit;font-weight:700;padding:9px 12px;cursor:pointer}
+html[data-style="tech"] .htip,html[data-style="tech"] .htip button{border-radius:4px}
 /* styl techniczny dla nowych elementów */
+html[data-style="tech"] .opt b{font-size:.86rem}
+html[data-style="tech"] .hbox b{font-size:1.15rem;white-space:normal}
 html[data-style="tech"] .mode,html[data-style="tech"] .mode button,html[data-style="tech"] .opt,html[data-style="tech"] .panel,html[data-style="tech"] .hbox,html[data-style="tech"] .go,html[data-style="tech"] .drawbtn,html[data-style="tech"] .chip,html[data-style="tech"] .mini-in,html[data-style="tech"] details.how,html[data-style="tech"] .hseg,html[data-style="tech"] .hseg button,html[data-style="tech"] .menu,html[data-style="tech"] .logo{border-radius:4px}
 html[data-style="tech"] .hero{border-radius:4px;box-shadow:4px 4px 0 var(--tech-drop)}
 html[data-style="tech"] .hero-lab,html[data-style="tech"] .card-h h2,html[data-style="tech"] .drawcard .sec-t{text-transform:uppercase;letter-spacing:.06em}
@@ -527,7 +504,7 @@ html[data-style="tech"] details.how{border:1.5px solid var(--tech-frame);box-sha
     <div class="opts" id="opts">
       <button type="button" class="opt" data-p="pPlyta" aria-expanded="false" id="oPlyta"></button>
       <button type="button" class="opt" data-p="pWience" aria-expanded="false" id="oWience"></button>
-      <button type="button" class="opt" data-p="pWience" aria-expanded="false" id="oCokol"></button>
+      <button type="button" class="opt" data-p="pCokol" aria-expanded="false" id="oCokol"></button>
       <button type="button" class="opt" data-p="pPodp" aria-expanded="false" id="oPodp"></button>
       <button type="button" class="opt tog" id="oRound" aria-pressed="true"></button>
       <button type="button" class="opt rc" data-p="pRc" aria-expanded="false" id="oRc"></button>
@@ -545,28 +522,45 @@ html[data-style="tech"] details.how{border:1.5px solid var(--tech-frame);box-sha
           <button type="button" data-v="over" aria-pressed="false">Nakładane</button>
         </div>
       </div>
-      <label class="field" id="cokolWrap"><span class="f-lab">Cokół – wieniec dolny podniesiony o</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="c" value="0"><span class="f-unit">mm</span></span></label>
+    </div>
+    <div class="panel" id="pCokol" hidden>
+      <div class="seg pquick" id="cQuick" role="group" aria-label="Wysokość cokołu">
+        <button type="button" data-v="0">Bez</button><button type="button" data-v="80">80</button><button type="button" data-v="100">100</button><button type="button" data-v="120">120</button>
+      </div>
+      <label class="field" id="cokolWrap"><span class="f-lab">Inna wysokość cokołu (wieniec dolny podniesiony o)</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="c" value="0"><span class="f-unit">mm</span></span></label>
     </div>
     <div class="panel" id="pPodp" hidden>
-      <div class="grid2">
-        <label class="field"><span class="f-lab">Średnica otworu</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="dia" value="5"><span class="f-unit">mm</span></span></label>
-        <label class="field"><span class="f-lab">Oś pod półką</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="p" value="2,5"><span class="f-unit">mm</span></span></label>
-      </div>
       <div class="lbl"><span class="f-lab">Otworów na półkę (co 32 mm)</span>
         <div class="seg" id="k" role="group" aria-label="Otworów na półkę">
           <button type="button" data-v="0" aria-pressed="false">1 otwór</button>
           <button type="button" data-v="1" aria-pressed="true">3 otwory</button>
         </div>
       </div>
+      <details class="pdet"><summary>Średnica otworu i oś pod półką</summary>
+        <div class="grid2">
+        <label class="field"><span class="f-lab">Średnica otworu</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="dia" value="5"><span class="f-unit">mm</span></span></label>
+        <label class="field"><span class="f-lab">Oś pod półką</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="p" value="2,5"><span class="f-unit">mm</span></span></label>
+      </div>
+      </details>
     </div>
     <div class="panel" id="pRc" hidden>
+      <div class="rcset" id="rcShort">
+        <div class="rcset-h">Krótki<small>pierwsza półka, gdy wiercisz dwoma</small></div>
+        <div class="grid2">
+        <label class="field"><span class="f-lab">Skala od</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcsMin" value="90"><span class="f-unit">mm</span></span></label>
+        <label class="field"><span class="f-lab">Skala do</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcsMax" value="360"><span class="f-unit">mm</span></span></label>
+        <label class="field"><span class="f-lab">Dokładność skali</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcsRes" value="0,5"><span class="f-unit">mm</span></span></label>
+        <label class="field"><span class="f-lab">Korekta skali</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcsKor" value="0"><span class="f-unit">mm</span></span></label>
+        </div>
+      </div>
+      <div class="rcset-h" id="rcLongH">Długi<small>kolejne półki; przy jednym pozycjonerze wszystkie</small></div>
       <div class="grid2">
         <label class="field"><span class="f-lab">Skala od</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcMin" value="90"><span class="f-unit">mm</span></span></label>
         <label class="field"><span class="f-lab">Skala do</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcMax" value="700"><span class="f-unit">mm</span></span></label>
         <label class="field"><span class="f-lab">Dokładność skali</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcRes" value="0,5"><span class="f-unit">mm</span></span></label>
         <label class="field"><span class="f-lab">Korekta skali</span><span class="f-row"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rcKor" value="0"><span class="f-unit">mm</span></span></label>
       </div>
-      <p class="pnote">Korekta: wywierć próbny otwór z krawędzią opartą o pin 1 i zmierz odległość od krawędzi do środka otworu. Korekta = zmierzona odległość − odczyt na skali.</p>
+      <p class="pnote">Korekta: wywierć próbny otwór z krawędzią opartą o pin 1 i zmierz odległość od krawędzi do środka otworu. Korekta = zmierzona odległość − odczyt na skali. Dla każdego pozycjonera osobno.</p>
     </div>
     <input type="checkbox" id="round" checked hidden>
   </section>
@@ -592,7 +586,7 @@ html[data-style="tech"] details.how{border:1.5px solid var(--tech-frame);box-sha
   <section class="card" id="listCard" aria-label="Otwory">
     <div style="display:grid;gap:10px">
       <div class="card-h"><h2 id="listT">Osie otworów od dołu</h2><span class="u">mm</span></div>
-      <div class="legend" id="legend"><span><i class="lm"></i>półka stoi</span><span><i class="la"></i>regulacja ±32</span></div>
+      <div class="legend" id="legend"><span><i class="lm"></i>otwór pod półkę</span><span><i class="la"></i>otwór regulacyjny</span></div>
       <div id="zwBox">
         <div class="shelves" id="tbl"></div>
         <div class="shelves" id="tblTop" hidden></div>
@@ -601,7 +595,7 @@ html[data-style="tech"] details.how{border:1.5px solid var(--tech-frame);box-sha
     </div>
   </section>
 
-  <details class="how" id="rcHow" hidden>
+  <details class="how" id="rcHow" hidden open>
     <summary>Jak wiercić na stole RC</summary>
     <div id="rcSteps"></div>
   </details>
@@ -619,29 +613,13 @@ html[data-style="tech"] details.how{border:1.5px solid var(--tech-frame);box-sha
   </details>
 </form>
 
-<footer class="foot"><span class="foot-line" aria-hidden="true"></span><span>© <span id="year">2026</span> Pracownia Stolarska Maciej Łagun</span><span class="foot-ver">wersja <span id="ver">10.1</span></span></footer>
+<footer class="foot"><span class="foot-line" aria-hidden="true"></span><span>© <span id="year">2026</span> Pracownia Stolarska Maciej Łagun</span><span class="foot-ver">wersja <span id="ver">10.2</span></span></footer>
 
 <section class="mini" id="mini" aria-label="Wynik w skrócie">
   <div class="mini-in">
     <button type="button" class="mini-txt" id="sum"></button>
-    <button type="button" class="go" id="miniGo" hidden>Wierć</button>
   </div>
 </section>
-
-<div class="drill" id="drill" hidden role="dialog" aria-modal="true" aria-label="Wiercenie krok po kroku">
-  <div class="drill-in">
-    <div class="d-top">
-      <button type="button" class="d-x" id="dX" aria-label="Zakończ wiercenie"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="d-prog"><small id="dProg"></small><div class="d-dots" id="dDots"></div></div>
-    </div>
-    <div class="d-body" id="dBody" aria-live="polite"></div>
-    <div class="d-acts">
-      <button type="button" class="d-back" id="dBack">Wstecz</button>
-      <button type="button" class="d-next" id="dNext">Dalej</button>
-    </div>
-    <p class="d-note" id="dNote">Ekran nie gaśnie, dopóki ten widok jest otwarty</p>
-  </div>
-</div>
 
 <div class="scrim" id="scrim" hidden></div>
 <section class="sheet" id="histPanel" hidden aria-label="Historia ustawień" role="dialog" aria-modal="true">
@@ -670,8 +648,8 @@ html[data-style="tech"] details.how{border:1.5px solid var(--tech-frame);box-sha
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const DEF={H:720,t:18,c:0,n:2,ts:18,p:2.5,k:1,dia:5,full:false,round:true,kon:"between",mode:"equal",rcMin:90,rcMax:700,rcRes:0.5,rcKor:0};
-const numIds=["H","t","c","n","ts","p","dia","rcMin","rcMax","rcRes","rcKor"];
+const DEF={H:720,t:18,c:0,n:2,ts:18,p:2.5,k:1,dia:5,full:false,round:true,kon:"between",mode:"equal",rcMin:90,rcMax:700,rcRes:0.5,rcKor:0,rc2:false,rcsMin:90,rcsMax:360,rcsRes:0.5,rcsKor:0};
+const numIds=["H","t","c","n","ts","p","dia","rcMin","rcMax","rcRes","rcKor","rcsMin","rcsMax","rcsRes","rcsKor"];
 let state={...DEF};
 try{const s=JSON.parse(localStorage.getItem("otwory-polki-v5")||"null");if(s)state={...DEF,...s};if(state.rcMax===680)state.rcMax=700;}catch(e){}
 
@@ -837,40 +815,79 @@ function rcRun(s,B,T,a){
   }
   return {ideal,best};
 }
+// dwa pozycjonery: krótki ustawia pierwszą półkę, długi krok; pierwsza półka nie zależy od kroku
+function rcRun2(s,B,T,a){
+  const n=s.n,g=s.ts,d=s.dia;
+  const resL=s.rcRes>0?s.rcRes:0.5,minL=Math.max(0,s.rcMin||0),maxL=s.rcMax;
+  const resS=s.rcsRes>0?s.rcsRes:0.5,minS=Math.max(0,s.rcsMin||0),maxS=s.rcsMax;
+  const ideal=(T-B-n*g)/(n+1);let best=null;
+  const rd=v=>Math.round(v*1000)/1000;
+  const qs=h1=>{const q=Math.min(maxS,Math.max(minS,h1-RC_P)),b0=rd(minS+Math.floor((q-minS)/resS+1e-9)*resS);return [b0,rd(b0+resS)].filter(v=>v<=maxS+1e-9);};
+  const tryC=(R,Q)=>{
+    const S=R==null?0:R+RC_P+d/2,hs=[];for(let j=0;j<n;j++)hs.push(Q+RC_P+j*S);
+    const all=s.k?hs.flatMap(h=>[h-RC_P,h,h+RC_P]):hs;
+    if(all.some(x=>x-d/2<B||x+d/2>T))return;
+    const u=hs.map(h=>h+a),gaps=[u[0]-B];
+    for(let j=1;j<n;j++)gaps.push(u[j]-u[j-1]-g);
+    gaps.push(T-u[n-1]-g);
+    if(gaps.some(x=>x<=0))return;
+    const range=Math.max(...gaps)-Math.min(...gaps),sym=Math.abs(gaps[0]-gaps[n]),sq=gaps.reduce((t,x)=>t+(x-ideal)*(x-ideal),0);
+    const c={R,Q,S,hs,gaps,range,sym,sq};
+    if(!best||c.range<best.range-1e-9||(Math.abs(c.range-best.range)<1e-9&&(c.sym<best.sym-1e-9||(Math.abs(c.sym-best.sym)<1e-9&&c.sq<best.sq))))best=c;
+  };
+  if(!(maxS>0))return {ideal,best};
+  if(n<2){qs((T+B-g)/2-a).forEach(Q=>tryC(null,Q));return {ideal,best};}
+  const steps=Math.floor((maxL-minL)/resL+1e-9);
+  for(let i=0;i<=steps;i++){const R=rd(minL+i*resL),S=R+RC_P+d/2;qs((T+B-(n-1)*S-g)/2-a).forEach(Q=>tryC(R,Q));}
+  return {ideal,best};
+}
 function rcCalc(s,R0){
-  const H=s.H;
-  const bot=rcRun(s,R0.inB,R0.inT,s.p);bot.top=false;
-  const top=rcRun(s,H-R0.inT,H-R0.inB,-s.p-s.ts);top.top=true;
+  const H=s.H,run=s.rc2?rcRun2:rcRun;
+  const bot=run(s,R0.inB,R0.inT,s.p);bot.top=false;
+  const top=run(s,H-R0.inT,H-R0.inB,-s.p-s.ts);top.top=true;
   if(!top.best)return bot; if(!bot.best)return top;
   return top.best.range<bot.best.range-0.05?top:bot;
 }
 function rcRender(R0){
   const s=state,o=$("rcOut"),L=$("rcList"),ST=$("rcSteps");
   rcLast=null;
-  const empty=msg=>{o.innerHTML=msg;L.innerHTML="";ST.innerHTML="";};
+  const empty=msg=>{if(o._h!==msg){o.innerHTML=msg;o._h=msg;}L.innerHTML="";ST.innerHTML="";};
   if(!(R0.inner>0)||!R0.shelves.length){empty('<p class="hero-lab">Brak półek do wyznaczenia.</p>');return;}
+  const sw='<div class="hero-top"><span class="hero-lab">'+(s.rc2?(s.n>1?"Ustaw pozycjonery":"Ustaw krótki pozycjoner"):"Ustaw pozycjoner")+'</span><div class="hseg" id="rcN" role="group" aria-label="Liczba pozycjonerów"><button type="button" data-v="1" aria-pressed="'+!s.rc2+'">Jeden</button><button type="button" data-v="2" aria-pressed="'+!!s.rc2+'">Dwa</button></div></div>';
   if(!(s.rcMax>0)){empty('<div class="warn">Podaj zakres skali w ustawieniach stołu.</div>');return;}
   const r=rcCalc(s,R0),b=r.best,n=s.n;
-  if(!b){empty('<div class="warn">Tego nie da się wywiercić przy skali '+f1(s.rcMin)+'–'+f1(s.rcMax)+' mm. Potrzebny krok między półkami to około '+f1(r.ideal+s.ts)+' mm, a skala pozwala na '+f1(s.rcMin+RC_P+s.dia/2)+'–'+f1(s.rcMax+RC_P+s.dia/2)+' mm.</div>');return;}
-  const edge=r.top?"górna":"dolna", edgeG=r.top?"górnej":"dolnej", read=b.R-s.rcKor;
-  const atLim=(b.R>=s.rcMax-1e-9||b.R<=s.rcMin+1e-9)&&b.range>1.5;
+  if(!b&&s.rc2){empty(sw+'<div class="warn">Tego nie da się wywiercić przy ustawionych skalach: krótki '+f1(s.rcsMin)+'–'+f1(s.rcsMax)+' mm, długi '+f1(s.rcMin)+'–'+f1(s.rcMax)+' mm. Sprawdź zakresy w ustawieniach stołu.</div>');return;}
+  if(!b){empty(sw+'<div class="warn">Tego nie da się wywiercić przy skali '+f1(s.rcMin)+'–'+f1(s.rcMax)+' mm. Potrzebny krok między półkami to około '+f1(r.ideal+s.ts)+' mm, a skala pozwala na '+f1(s.rcMin+RC_P+s.dia/2)+'–'+f1(s.rcMax+RC_P+s.dia/2)+' mm.</div>');return;}
+  const two=!!s.rc2, edge=r.top?"górna":"dolna", edgeG=r.top?"górnej":"dolnej";
+  const readL=b.R==null?null:b.R-s.rcKor, readS=two?b.Q-s.rcsKor:null, read=two?(readL==null?readS:readL):readL;
+  const atLim=!two&&(b.R>=s.rcMax-1e-9||b.R<=s.rcMin+1e-9)&&b.range>1.5;
   const ok='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
-  let h='<div class="hero-top"><span class="hero-lab">Ustaw pozycjoner</span><span class="hero-tag">raz na oba boki</span></div>'
-    +'<div class="hero-big"><b>'+f1(read)+'</b><span>mm na skali</span></div>'
-    +'<div class="hgrid"><div class="hbox"><small>Krawędź o pin</small><b>'+edge+'</b></div><div class="hbox"><small>Krok między półkami</small><b>'+f1(b.S)+' mm</b></div></div>';
+  let h=sw+(two?'<div class="htwo"><div><small>Krótki · pierwsza półka</small><b>'+f1(readS)+'</b><span>mm</span></div>'+(n>1?'<div><small>Długi · kolejne półki</small><b>'+f1(readL)+'</b><span>mm</span></div>':'')+'</div>'
+    :'<div class="hero-big"><b>'+f1(read)+'</b><span>mm na skali</span></div>');
+  h+='<div class="hgrid"><div class="hbox"><small>Bok oprzyj o pin</small><b>'+(r.top?'górną':'dolną')+' krawędzią</b></div><div class="hbox"><small>Krok między półkami</small><b>'+(n>1?f1(b.S)+' mm':'—')+'</b></div></div>';
   if(atLim)h+='<div class="warn">Potrzebny krok to około '+f1(r.ideal+s.ts)+' mm – poza zakresem skali. Poniżej najlepsze, co da się ustawić.</div>';
   if(b.range<0.05)h+='<div class="hok">'+ok+'Wszystkie prześwity równe: '+f1(b.gaps[0])+' mm</div>';
   else if(b.range<=1.5)h+='<div class="hok">'+ok+'Prześwity różnią się najwyżej o '+f1(b.range)+' mm (zaokrąglenie skali)</div>';
-  else h+='<div class="warn">Prześwity różnią się o '+f1(b.range)+' mm. Środkowe są równe, różnią się skrajne – jednym ustawieniem pozycjonera mniej się nie da.</div>';
+  else h+='<div class="warn">Prześwity różnią się o '+f1(b.range)+' mm. Środkowe są równe, różnią się skrajne – '+(two?'zakresy skal nie pozwalają na równe.':'jednym ustawieniem pozycjonera mniej się nie da.')+'</div>';
+  if(!two&&b.range>1.5){const r2=rcCalc(Object.assign({},s,{rc2:true}),R0),b2=r2.best;
+    if(b2&&b2.range<b.range-0.5)h+='<div class="htip"><div><b>Z dwoma pozycjonerami wyjdzie równiej</b><span>'+(b2.range<0.05?'Wszystkie prześwity byłyby równe – teraz różnią się o '+f1(b.range)+' mm':'Prześwity różniłyby się najwyżej o '+f1(b2.range)+' mm, a nie o '+f1(b.range)+' mm')+'. Krótki: '+f1(b2.Q-s.rcsKor)+' mm'+(b2.R!=null?', długi: '+f1(b2.R-s.rcKor)+' mm':'')+'.</span></div><button type="button" id="use2">Użyj dwóch</button></div>';}
   if(r.top)h+='<div class="warn">Wierć od górnej krawędzi boku – od dołu prześwity wyszłyby mniej równe.</div>';
-  h+='<button type="button" class="go" id="drillBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Wierć krok po kroku</button>';
-  o.innerHTML=h;
+  if(o._h!==h){o.innerHTML=h;o._h=h;}
+  const u2=$("use2");if(u2)u2.onclick=()=>{state.rc2=true;render();if(typeof toast==="function")toast("Włączono dwa pozycjonery");};
   // instrukcja
   const first=r.top?n:1;
-  let st='<ol class="rcsteps"><li>Ustaw pozycjoner na <b>'+f1(read)+' mm</b> i nie ruszaj go do końca.</li>';
+  let st;
+  if(two){
+    st='<ol class="rcsteps"><li>Ustaw krótki pozycjoner na <b>'+f1(readS)+' mm</b>'+(n>1?', a długi (druga wiertarka) na <b>'+f1(readL)+' mm</b>':'')+'. Nie ruszaj ich do końca.</li>';
+    st+=s.k?'<li><b>Krótki – półka '+first+':</b> '+edge+' krawędź boku kolejno o pin w otworze 1, 2 i 3. Od razu w obu bokach.</li>':'<li><b>Krótki – półka '+first+':</b> '+edge+' krawędź boku o pin w <b>środkowym</b> otworze. Od razu w obu bokach.</li>';
+    if(n>1)st+=s.k?'<li><b>Długi – kolejne półki:</b> pin w środkowym otworze, wpinany kolejno w 1., 2. i 3. otwór poprzedniej półki. Najpierw cały bok 1, potem bok 2.</li>':'<li><b>Długi – kolejne półki:</b> pin w środkowym otworze, wpinany w otwór poprzedniej półki. Najpierw cały bok 1, potem bok 2.</li>';
+    st+='</ol>';
+  }else{
+  st='<ol class="rcsteps"><li>Ustaw pozycjoner na <b>'+f1(read)+' mm</b> i nie ruszaj go do końca.</li>';
   st+=s.k?'<li><b>Półka '+first+':</b> '+edge+' krawędź boku kolejno o pin w otworze 1, 2 i 3 pozycjonera.</li>':'<li><b>Półka '+first+':</b> '+edge+' krawędź boku o pin w <b>środkowym</b> otworze pozycjonera.</li>';
   if(n>1)st+=s.k?'<li><b>Kolejne półki:</b> pin w środkowym otworze pozycjonera, wpinany kolejno w 1., 2. i 3. otwór poprzedniej półki.</li>':'<li><b>Kolejne półki:</b> pin zostaje w środkowym otworze pozycjonera, wpinany w otwór poprzedniej półki.</li>';
   st+='<li>Drugi bok tak samo, też od '+edgeG+' krawędzi.</li></ol>';
+  }
   if(n>1)st+='<p class="after" style="padding-bottom:16px">Pozycjoner przestawiony o '+f1(s.rcRes)+' mm przesuwa otwory ostatniej półki o '+f1((n-1)*s.rcRes)+' mm – luz pinu sumuje się tak samo.</p>';
   ST.innerHTML=st;
   // lista: od góry szafki, jak na rysunku
@@ -884,7 +901,7 @@ function rcRender(R0){
   const gu=r.top?b.gaps.slice().reverse():b.gaps;
   L.innerHTML='<div class="shelves">'+cards.map(c=>c.html).join("")+'</div><p class="after">Prześwity od dołu: <b>'+gu.map(f1).join(" · ")+'</b> mm</p>';
   $("listT").textContent="Otwory od "+edgeG+" krawędzi";
-  rcLast={r,read,edge,edgeG,k:s.k,n};
+  rcLast={r,read,readS,readL,two,edge,edgeG,k:s.k,n};
   return r;
 }
 // rysunek: zwykłe wymiary albo otwory RC, zależnie od aktywnej zakładki
@@ -907,13 +924,15 @@ function render(){
   const RC=rcRender(R), rcOn=tryb==="rc"&&!!(RC&&RC.best);
   // przyciski opcji z bieżącymi wartościami
   $("cokolWrap").hidden=s.kon!=="between";
-  $("oPlyta").textContent=s.t===s.ts?"Płyta "+numTxt(s.t):"Wieńce "+numTxt(s.t)+" · półki "+numTxt(s.ts);
-  $("oWience").textContent=s.kon==="between"?"Wieńce między bokami":"Wieńce nakładane";
-  $("oCokol").hidden=s.kon!=="between";
-  $("oCokol").textContent=s.c>0?"Cokół "+numTxt(s.c)+" mm":"Bez cokołu";
-  $("oPodp").textContent="Ø"+numTxt(s.dia)+" · "+plH(s.k?3:1)+(s.p!==2.5?" · oś "+numTxt(s.p):"");
-  $("oRound").textContent=s.round?"Pełne mm":"Co 0,1 mm";$("oRound").setAttribute("aria-pressed",s.round);
-  $("oRc").textContent="Skala "+f1(s.rcMin)+"–"+f1(s.rcMax)+" · co "+f1(s.rcRes)+(s.rcKor?" · korekta "+f1(s.rcKor):"");
+  const tile=(id,l,v)=>{const el=$(id),h="<small>"+l+"</small><b>"+v+"</b>";if(el._h!==h){el.innerHTML=h;el._h=h;}};
+  tile("oPlyta","Płyta",s.t===s.ts?numTxt(s.t)+" mm":numTxt(s.t)+" / półki "+numTxt(s.ts));
+  tile("oWience","Wieńce",s.kon==="between"?"między bokami":"nakładane");
+  $("oCokol").hidden=s.kon!=="between";if(s.kon!=="between"&&!$("pCokol").hidden)openPanel(null);
+  tile("oCokol","Cokół",s.c>0?numTxt(s.c)+" mm":"bez cokołu");
+  document.querySelectorAll("#cQuick button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===s.c));
+  tile("oPodp","Otwory",(s.k?"3":"1")+" · Ø"+numTxt(s.dia)+(s.p!==2.5?" · oś "+numTxt(s.p):""));
+  tile("oRound","Wymiary",s.round?"pełne mm":"co 0,1 mm");$("oRound").setAttribute("aria-pressed",s.round);
+  tile("oRc","Pozycjonery",s.rc2?"dwa":"jeden");
   $("nMinus").disabled=s.n<=1;$("nPlus").disabled=s.n>=20;
   const w=$("warn"); w.hidden=!R.warn.length; w.innerHTML=R.warn.map(x=>"<div>"+x+"</div>").join("");
   const gaps=R.shelves.map(x=>x.gapBelow).concat(R.shelves.length?[R.gapTop]:[]);
@@ -926,12 +945,12 @@ function render(){
   // pasek na dole
   let mini;
   if(tryb==="rc"){
-    mini=rcOn?`<small>Pozycjoner</small><b>${f1(rcLast.read)}</b><small>krok ${f1(RC.best.S)} · ${rcLast.edge}</small>`:'<small>Stół RC: sprawdź ustawienia</small>';
+    mini=!rcOn?'<small>Stół RC: sprawdź ustawienia</small>':rcLast.two?`<small>Krótki</small><b>${f1(rcLast.readS)}</b>${s.n>1?`<small>długi</small><b>${f1(rcLast.readL)}</b>`:""}`:`<small>Pozycjoner</small><b>${f1(rcLast.read)}</b><small>krok ${f1(RC.best.S)} · od ${rcLast.edge==='górna'?'góry':'dołu'}</small>`;
   }else{
     const axes=desc.length?desc.slice().reverse().map(sh=>`<span class="ax" data-i="${sh.i}"><i>${sh.i}</i><b>${fmt(top?s.H-sh.hole:sh.hole)}</b></span>`).join(""):'<span class="ax-empty">Brak półek</span>';
     mini=`<span class="sum-lab" aria-hidden="true">${axisIcon(top,s.k)}</span><span class="sum-axes">${axes}</span>${R.warn.length?'<span class="sum-warn" aria-label="Są ostrzeżenia">!</span>':""}`;
   }
-  $("sum").innerHTML=mini;$("miniGo").hidden=!rcOn;
+  $("sum").innerHTML=mini;
   $("sum").setAttribute("aria-label",(tryb==="rc"?(rcOn?"Pozycjoner "+f1(rcLast.read)+" mm":"Stół RC"):"Osie otworów "+(top?"od góry":"od dołu")+": "+(R.shelves.map(sh=>"półka "+sh.i+" "+fmt(top?s.H-sh.hole:sh.hole)+" mm").join(", ")||"brak półek"))+". Stuknij, aby przejść do wyniku.");
   // lista półek: od góry szafki, jak na rysunku
   const none='<p class="empty">Brak półek do wyznaczenia.</p>';
@@ -961,17 +980,19 @@ let dir="dol";try{if(localStorage.getItem("otwory-kierunek")==="gora")dir="gora"
 let tryb="zw";try{if(localStorage.getItem("otwory-tryb")==="rc")tryb="rc";}catch(e){}
 function syncTryb(){const rc=tryb==="rc";setSeg("tryb",tryb);
   $("zwHero").hidden=rc;$("rcOut").hidden=!rc;$("zwBox").hidden=rc;$("rcList").hidden=!rc;$("rcHow").hidden=!rc;
-  $("oRound").hidden=rc;$("oRc").hidden=!rc;if(!rc&&!$("pRc").hidden)openPanel(null);}
+  $("oRound").hidden=rc;$("oRc").hidden=!rc;if(rc)openPanel("pRc");else if(!$("pRc").hidden)openPanel(null);}
 $("tryb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.v===tryb)return;tryb=b.dataset.v;syncTryb();render();try{localStorage.setItem("otwory-tryb",tryb);}catch(e){}});
 function syncDir(anim){setSeg("dir",dir);$("tbl").hidden=dir!=="dol";$("tblTop").hidden=dir!=="gora";
   const el=$("zwRows");
   if(anim&&el.animate&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))el.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.75,.25,1)"});}
 function setDir(v){if(dir===v)return;dir=v;syncDir(true);render();try{localStorage.setItem("otwory-kierunek",dir);}catch(e){}}
 $("dir").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setDir(b.dataset.v);});
+$("rcOut").addEventListener("click",e=>{const b=e.target.closest("#rcN button");if(!b)return;const v=b.dataset.v==="2";if(state.rc2===v)return;state.rc2=v;render();});
 $("k").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.k=+b.dataset.v;setSeg("k",b.dataset.v);render();});
 ["kon"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state[id]=b.dataset.v;setSeg(id,b.dataset.v);render();}));
 function stepN(d){const v=Math.min(20,Math.max(1,(Math.round(state.n)||0)+d));$("n").value=v;fromForm();render();}
 $("nMinus").addEventListener("click",()=>stepN(-1));
+$("cQuick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("c").value=b.dataset.v;fromForm();render();});
 $("nPlus").addEventListener("click",()=>stepN(1));
 // opcje: jeden panel naraz
 function openPanel(id){document.querySelectorAll("#f .panel").forEach(p=>p.hidden=p.id!==id);
@@ -999,86 +1020,9 @@ $("drawFullBtn").addEventListener("click",()=>{$("svgFull").innerHTML=$("svgHost
 $("drawFullX").addEventListener("click",()=>{$("drawFull").hidden=true;});
 $("drawFull").addEventListener("click",e=>{if(e.target===$("drawFull"))$("drawFull").hidden=true;});
 
-// ---- tryb wiercenia krok po kroku (stół RC) ----
-const drill={i:0,side:1,steps:[],key:"",ticks:new Set(),tm:{}};
-let wl=null;
-async function wake(on){
-  try{if(window.AndroidShare&&AndroidShare.keepScreenOn)AndroidShare.keepScreenOn(!!on);}catch(e){}
-  try{if(on&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}
-    else if(!on&&wl){await wl.release();wl=null;}}catch(e){}
-}
-document.addEventListener("visibilitychange",()=>{if(!$("drill").hidden&&document.visibilityState==="visible")wake(true);});
-function buzz(){try{if(window.AndroidShare&&AndroidShare.vibrate){AndroidShare.vibrate(30);return;}}catch(e){}try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}}
-const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
-// kroki: ustawienie pozycjonera, jeden ekran na półkę (3 otwory do odhaczenia), koniec
-function drillSteps(){
-  const L=rcLast;if(!L)return null;
-  const {r,edge,k,n}=L,b=r.best,steps=[{t:"setup"}];
-  b.hs.forEach((x,j)=>{
-    const nr=r.top?n-j:j+1, ys=k?[x-RC_P,x,x+RC_P]:[x];
-    const p=j?b.hs[j-1]:0, pys=k?[p-RC_P,p,p+RC_P]:[p], pnr=r.top?n-j+1:j;
-    let title,text;
-    if(j===0){title=k?"Krawędź o pin 1, 2 i 3":"Krawędź o pin w środkowym otworze";
-      text=k?cap(edge)+" krawędź boku oparta kolejno o pin w otworze 1, 2 i 3 pozycjonera.":cap(edge)+" krawędź boku oparta o pin w środkowym otworze pozycjonera.";}
-    else if(j===1){title="Pin w środkowym otworze pozycjonera";
-      text=k?"Wpinaj go kolejno w 1., 2. i 3. otwór półki "+pnr+". Tak samo będzie przy każdej następnej półce.":"Wepnij go w otwór półki "+pnr+". Tak samo będzie przy każdej następnej półce.";}
-    else{title="Tak samo jak poprzednio";text="Pin w środkowym otworze, wpinany w "+(k?"kolejne otwory":"otwór")+" półki "+pnr+".";}
-    const holes=ys.map((y,h)=>({y,mid:k&&h===1,lab:j===0?(k?"pin w otworze "+(h+1):"pin w środkowym"):"pin w "+(k?(h+1)+". ":"")+"otworze ("+f1(pys[h])+")"}));
-    steps.push({t:"shelf",j,nr,title,text,holes,pins:j===0&&k});
-  });
-  steps.push({t:"done"});return steps;
-}
-const ckSvg='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
-function drillRender(){
-  const L=rcLast,st=drill.steps,i=drill.i,s=st[i],last=st.length-1,B=$("dBody"),n=st.length-2;
-  $("dProg").textContent="Bok "+drill.side+" · "+(s.t==="setup"?"przygotowanie":s.t==="shelf"?"półka "+(s.j+1)+" z "+n:(drill.side===1?"gotowe":"oba gotowe"));
-  $("dDots").innerHTML=st.slice(0,last).map((x,j)=>'<i class="'+(j<i?"done":j===i?"cur":"")+'"></i>').join("");
-  B.className="d-body"+(s.t==="shelf"?"":" center");
-  if(s.t==="setup"){
-    B.innerHTML='<div class="d-lab">Przygotowanie</div><h2 class="d-title">Ustaw pozycjoner na skali</h2><div class="d-huge"><b>'+f1(L.read)+'</b><span>mm</span></div><p class="d-text">Zablokuj go i nie ruszaj do końca obu boków. Wiercisz od <b>'+L.edgeG+' krawędzi</b>.</p>';
-    $("dNext").textContent="Ustawione";
-  }else if(s.t==="shelf"){
-    const tk=drill.ticks, nextH=s.holes.findIndex((_,h)=>!tk.has(h));
-    let h='<div class="d-lab">Półka '+s.nr+(n>1?(s.nr===s.j+1?' z '+n:' · '+(s.j+1)+'. z '+n+' w kolejności'):'')+'</div><h2 class="d-title">'+s.title+'</h2><p class="d-text">'+s.text+'</p>';
-    if(s.pins)h+='<div class="d-pos" aria-hidden="true"><small>POZYCJONER · PIN DO OTWORU '+((nextH<0?2:nextH)+1)+'</small><div class="d-bar">'+[0,1,2].map(q=>'<span class="'+(q===(nextH<0?2:nextH)?"on":"")+'">'+(q+1)+'</span>').join("")+'</div></div>';
-    h+='<div class="d-holes">'+s.holes.map((o,q)=>'<button type="button" class="d-hole'+(tk.has(q)?" on":"")+(o.mid?" mid":"")+'" data-h="'+q+'" aria-pressed="'+tk.has(q)+'"><span class="ck">'+(tk.has(q)?ckSvg:"")+'</span><span class="lb"><small>'+o.lab+'</small>'+(o.mid?'<em>półka stoi tutaj</em>':'')+'</span><b>'+f1(o.y)+'</b></button>').join("")+'</div>';
-    h+='<p class="d-text" style="font-size:.78rem">Wymiary od '+L.edgeG+' krawędzi. Stuknij otwór, gdy go wywiercisz.</p>';
-    B.innerHTML=h;
-    $("dNext").textContent="Półka gotowa";
-  }else{
-    const cnt=st.slice(1,last).reduce((a,x)=>a+x.holes.length,0);
-    B.innerHTML='<div class="d-done">'+ckSvg.replace('width="18" height="18"','width="52" height="52"')+'</div>'
-      +(drill.side===1?'<h2 class="d-title" style="text-align:center">Bok gotowy</h2><p class="d-text" style="text-align:center">'+cnt+' '+(cnt===1?"otwór":cnt%10>=2&&cnt%10<=4&&!(cnt%100>=12&&cnt%100<=14)?"otwory":"otworów")+'. Drugi bok tak samo, od '+L.edgeG+' krawędzi – pozycjoner zostaje na '+f1(L.read)+' mm.</p>'
-        :'<h2 class="d-title" style="text-align:center">Oba boki gotowe</h2><p class="d-text" style="text-align:center">Możesz zdjąć pozycjoner.</p>');
-    $("dNext").textContent=drill.side===1?"Drugi bok":"Zakończ";
-  }
-  $("dBack").disabled=i===0||(drill.side===2&&i===1);
-}
-const tkKey=()=>drill.side+"-"+drill.i;
-function tkSave(all){const s=drill.steps[drill.i];if(all&&s&&s.holes)drill.ticks=new Set(s.holes.map((_,q)=>q));drill.tm[tkKey()]=drill.ticks;}
-function drillGo(i){drill.i=i;drill.ticks=drill.tm[tkKey()]||new Set();drillRender();$("drill").scrollTop=0;}
-function drillOpen(){
-  const st=drillSteps();if(!st)return;
-  const key=JSON.stringify([rcLast.read,rcLast.r.best.hs,rcLast.k,rcLast.edge]);
-  if(key!==drill.key){drill.key=key;drill.i=0;drill.side=1;drill.ticks=new Set();drill.tm={};}
-  drill.steps=st;if(drill.i>=st.length)drill.i=0;
-  $("drill").hidden=false;document.body.style.overflow="hidden";wake(true);drillRender();$("dNext").focus({preventScroll:true});
-}
-function drillClose(){$("drill").hidden=true;document.body.style.overflow="";wake(false);}
-$("dX").addEventListener("click",drillClose);
-$("dBody").addEventListener("click",e=>{const b=e.target.closest(".d-hole");if(!b)return;const q=+b.dataset.h;
-  if(drill.ticks.has(q))drill.ticks.delete(q);else{drill.ticks.add(q);buzz();}drillRender();});
-$("dNext").addEventListener("click",()=>{const last=drill.steps.length-1;buzz();
-  tkSave(true);
-  if(drill.i<last){drillGo(drill.i+1);return;}
-  if(drill.side===1){drill.side=2;drillGo(1);return;}
-  drill.key="";drillClose();toast("Wiercenie zakończone");});
-$("dBack").addEventListener("click",()=>{if(drill.i>0){tkSave(false);drillGo(drill.i-1);}});
-$("rcOut").addEventListener("click",e=>{if(e.target.closest("#drillBtn"))drillOpen();});
-$("miniGo").addEventListener("click",drillOpen);
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("drill").hidden)drillClose();menuOpen(false);$("drawFull").hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;menuOpen(false);$("drawFull").hidden=true;});
 // systemowy przycisk Wstecz w aplikacji: najpierw zamyka otwarte okna
-window.polkBack=()=>{if(!$("drill").hidden){drillClose();return true;}if(!$("histPanel").hidden){closeSheet();return true;}
+window.polkBack=()=>{if(!$("histPanel").hidden){closeSheet();return true;}
   if(!$("drawFull").hidden){$("drawFull").hidden=true;return true;}if(!$("pdfModal").hidden){$("pdfModal").hidden=true;return true;}
   if(!$("menu").hidden){menuOpen(false);return true;}return false;};
 syncTryb();syncDir();
@@ -1283,12 +1227,16 @@ function pdfPages(drawImg){
       need(460);h2("STÓŁ RC SYSTEM");
       const edge=rr.top?"górna":"dolna", W3=(PW-2*M)/3;
       need(124);box(M,y,PW-2*M,104,false);g.fillStyle=C.ink;g.fillRect(M+W3-1.5,y,3,104);g.fillRect(M+2*W3-1.5,y,3,104);
-      [["KRAWĘDŹ",edge],["POZYCJONER",f1(b.R-s.rcKor)+" mm"],["KROK",f1(b.S)+" mm"]].forEach((v,i)=>{const cx=M+W3*(i+.5);g.textAlign="center";g.fillStyle=C.muted;g.font=F(700,18,"b");g.fillText(v[0],cx,y+36);g.fillStyle=C.ink;g.font=F(700,40,"d");g.fillText(v[1],cx,y+84);g.textAlign="left";});
+      (s.rc2?[["OPRZYJ O PIN",(rr.top?"górną":"dolną")+" krawędzią"],["KRÓTKI",f1(b.Q-s.rcsKor)+" mm"],["DŁUGI",b.R!=null?f1(b.R-s.rcKor)+" mm":"—"]]:[["OPRZYJ O PIN",(rr.top?"górną":"dolną")+" krawędzią"],["POZYCJONER",f1(b.R-s.rcKor)+" mm"],["KROK",f1(b.S)+" mm"]]).forEach((v,i)=>{const cx=M+W3*(i+.5);g.textAlign="center";g.fillStyle=C.muted;g.font=F(700,18,"b");g.fillText(v[0],cx,y+36);g.fillStyle=C.ink;let fz=40;g.font=F(700,fz,"d");while(fz>22&&g.measureText(v[1]).width>W3-28){fz-=2;g.font=F(700,fz,"d");}g.fillText(v[1],cx,y+84);g.textAlign="left";});
       y+=134;
-      const first=rr.top?n:1, lines=["1. Ustaw pozycjoner na "+f1(b.R-s.rcKor)+" mm i nie ruszaj go do końca.",
+      const first=rr.top?n:1;let lines;
+      if(s.rc2){lines=["1. Ustaw krótki pozycjoner na "+f1(b.Q-s.rcsKor)+" mm"+(n>1?", długi na "+f1(b.R-s.rcKor)+" mm.":"."),
+        s.k?"2. Krótki – półka "+first+": "+edge+" krawędź o pin 1, 2 i 3, w obu bokach.":"2. Krótki – półka "+first+": "+edge+" krawędź o pin w środkowym, w obu bokach."];
+        if(n>1)lines.push("3. Długi – kolejne półki (krok "+f1(b.S)+" mm): pin w środkowym otworze,","    wpinany kolejno w otwory poprzedniej półki, w obu bokach.");}
+      else{lines=["1. Ustaw pozycjoner na "+f1(b.R-s.rcKor)+" mm i nie ruszaj go do końca.",
         s.k?"2. Półka "+first+": "+edge+" krawędź boku kolejno o pin w otworze 1, 2 i 3.":"2. Półka "+first+": "+edge+" krawędź boku o pin w środkowym otworze."];
       if(n>1)lines.push("3. Kolejne półki: pin w środkowym otworze pozycjonera,","    wpinany kolejno w otwory poprzedniej półki.");
-      lines.push((n>1?"4":"3")+". Drugi bok tak samo, też od "+(rr.top?"górnej":"dolnej")+" krawędzi.");
+      lines.push((n>1?"4":"3")+". Drugi bok tak samo, też od "+(rr.top?"górnej":"dolnej")+" krawędzi.");}
       lines.forEach(t=>{need(40);g.fillStyle=C.ink;g.font=F(600,24,"b");g.fillText(t,M,y+28);y+=38;});
       y+=18;
       table("RC · OD "+(rr.top?"GÓRNEJ":"DOLNEJ")+" KRAWĘDZI",["Półka","Środkowy","Wszystkie otwory","Spód od dołu"],
